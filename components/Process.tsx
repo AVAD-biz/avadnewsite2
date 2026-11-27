@@ -65,7 +65,7 @@ export default function Process() {
               className="group relative md:pr-10"
             >
               <div className="relative flex items-center">
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-white font-mono text-[12px] font-medium text-navy shadow-[0_0_0_6px_#F8FAFC] transition-all duration-300 group-hover:border-sky-500 group-hover:text-sky-600">
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 bg-white tabular-nums text-[12px] font-medium text-navy shadow-[0_0_0_6px_#F8FAFC] transition-all duration-300 group-hover:border-sky-500 group-hover:text-sky-600">
                   0{i + 1}
                 </span>
               </div>

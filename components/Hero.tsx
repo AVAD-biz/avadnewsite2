@@ -35,7 +35,7 @@ function WaveField() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.35)_32%,#000_62%)] max-lg:[mask-image:linear-gradient(180deg,rgba(0,0,0,0.25)_0%,#000_70%)]"
+      className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(160deg,transparent_18%,rgba(0,0,0,0.55)_48%,#000_78%)]"
     >
       {LAYERS.map((l, i) => (
         <div
@@ -80,136 +80,154 @@ function WaveField() {
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const CHIPS = [
-  { k: "Voice", v: "3CX cloud PBX", pos: "left-[-2%] top-[7%]", d: 0.9 },
-  { k: "Link", v: "Leased line · symmetrical", pos: "right-[-8%] top-[15%]", d: 1.05 },
-  { k: "Endpoints", v: "Protected & patched", pos: "left-[8%] bottom-[7%]", d: 1.2 },
+const LINES = [
+  { words: ["Smart", "Data."], indent: "" },
+  { words: ["Clear", "Voice."], indent: "sm:pl-[1.15em]" },
+  { words: ["Stronger", "Connections."], indent: "" },
 ];
+
+function Word({ w, delay }: { w: string; delay: number }) {
+  const dot = w.endsWith(".");
+  return (
+    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+      <motion.span
+        className="inline-block"
+        initial={{ y: "108%" }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.95, delay, ease }}
+      >
+        {dot ? w.slice(0, -1) : w}
+        {dot && <span className="-ml-[0.04em] text-sky-500">.</span>}
+      </motion.span>
+    </span>
+  );
+}
+
+function Emblem({ priority = false }: { priority?: boolean }) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-white bg-gradient-to-b from-white/80 to-white/40 shadow-[0_30px_60px_-30px_rgba(15,41,66,0.45),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md">
+      <div className="relative aspect-[5/4]">
+        {/* orbit + pulse */}
+        <svg aria-hidden viewBox="0 0 200 200" className="orbit absolute left-1/2 top-1/2 h-[118%] w-auto -translate-x-1/2 -translate-y-1/2">
+          <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(20,66,107,0.16)" strokeWidth="0.6" strokeDasharray="1.5 5" />
+          <circle cx="100" cy="4" r="2.4" fill="#0EA5E9" />
+        </svg>
+        <div className="pulse-ring absolute left-1/2 top-1/2 h-[70%] w-[56%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/40" />
+        <div className="float-y absolute inset-x-[19%] inset-y-[16%] flex items-center justify-center">
+          <Image
+            src="/Aavd-Logo-Large.png"
+            alt="Advance Voice & Data cloud emblem"
+            width={1068}
+            height={848}
+            priority={priority}
+            className="h-auto w-full drop-shadow-[0_14px_24px_rgba(15,41,66,0.18)]"
+          />
+        </div>
+      </div>
+      <div className="flex items-center justify-between border-t border-zinc-200/60 px-5 py-3.5 text-[13px]">
+        <span className="flex items-center gap-2 whitespace-nowrap font-semibold text-ink">
+          <span className="live-dot h-1.5 w-1.5 rounded-full bg-sky-500" />
+          Engineers on call
+        </span>
+        <span className="whitespace-nowrap text-zinc-500 lg:max-xl:hidden">Haslemere, Surrey</span>
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const quote = useQuote();
-  const lines = ["Smart Data.", "Clear Voice.", "Stronger Connections."];
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-white to-mist">
-      {/* faint engineering grid */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 opacity-[0.5] [background-image:linear-gradient(to_right,rgba(20,66,107,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,66,107,0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_70%)]"
+        className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(to_right,rgba(20,66,107,0.05)_1px,transparent_1px)] [background-size:calc((min(100vw,1240px)-64px)/12)_100%] [background-position:center] [mask-image:linear-gradient(180deg,#000,transparent_85%)]"
       />
       <WaveField />
 
-      <div className="container-x relative grid min-h-[calc(100svh-var(--header-h))] items-center gap-16 py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
-        <div className="lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-zinc-200/80 bg-white/70 py-1.5 pl-2.5 pr-3.5 text-navy backdrop-blur"
-          >
+      <div className="container-x relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-between gap-14 pb-12 pt-12 lg:pb-14 lg:pt-16">
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease }}
+          className="flex items-center justify-between gap-6 text-[13.5px]"
+        >
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-zinc-200/80 bg-white/70 py-1.5 pl-2.5 pr-3.5 font-medium text-navy backdrop-blur">
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-sky-500" />
-            <span className="hidden sm:inline">Managed service provider · </span>Haslemere, Surrey
-          </motion.div>
+            Haslemere&rsquo;s business communications partner
+          </span>
+        </motion.div>
 
-          <h1 className="mt-8 text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold leading-[0.98] tracking-tightest text-ink">
-            {lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
-                <motion.span
-                  className="block"
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.1 + i * 0.11, ease }}
-                >
-                  {line.slice(0, -1)}
-                  <span className="-ml-[0.05em] text-sky-500">.</span>
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+        <motion.div
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1, delay: 0.35, ease }}
+          className="absolute right-8 top-16 hidden w-[230px] lg:block xl:w-[290px]"
+        >
+          <Emblem priority />
+        </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease }}
-            className="mt-8 max-w-[30rem] text-[17px] leading-relaxed text-zinc-600 sm:text-[18px]"
-          >
-            Your trusted local provider for complete business communications and IT solutions.
-          </motion.p>
+        <h1 className="text-[clamp(2.7rem,7.3vw,6.6rem)] font-extrabold leading-[0.96] tracking-tightest text-ink">
+          {LINES.map((l, li) => (
+            <span key={li} className={`block ${l.indent}`}>
+              {l.words.map((w, wi) => (
+                <span key={w}>
+                  <Word w={w} delay={0.08 + li * 0.12 + wi * 0.06} />
+                  {wi < l.words.length - 1 && " "}
+                </span>
+              ))}
+            </span>
+          ))}
+        </h1>
 
+        <div className="grid gap-10 border-t border-zinc-200/70 pt-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.62, ease }}
-            className="mt-10 flex flex-wrap items-center gap-3"
+            transition={{ duration: 0.7, delay: 0.55, ease }}
+            className="lg:col-span-6"
           >
-            <button type="button" onClick={() => quote.open()} className="btn-primary group">
-              Get a free quotation
-              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
-            <a href="#services" className="btn-ghost group">
-              See all our services
-              <ArrowDown size={15} className="text-zinc-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-ink" />
-            </a>
+            <p className="max-w-[30rem] text-[18px] leading-relaxed text-zinc-600 sm:text-[20px]">
+              Your trusted local provider for complete business communications and IT solutions.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => quote.open()} className="btn-primary group">
+                Get a free quotation
+                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+              <a href="#services" className="btn-ghost group">
+                See all our services
+                <ArrowDown size={15} className="text-zinc-400 transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-ink" />
+              </a>
+            </div>
           </motion.div>
 
           <motion.dl
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.85 }}
-            className="mt-14 grid max-w-xl grid-cols-2 border-t border-zinc-200/70 pt-6 sm:grid-cols-3"
+            transition={{ duration: 0.8, delay: 0.75 }}
+            className="hidden border-t border-zinc-200/70 sm:block lg:col-span-4 lg:col-start-9 lg:border-l lg:border-t-0 lg:pl-8 xl:col-span-3 xl:col-start-10"
           >
             {[
-              ["Call", <a key="p" href={PHONE_HREF} className="hover:text-navy">{PHONE_DISPLAY}</a>],
+              ["Call us", <a key="p" href={PHONE_HREF} className="tabular-nums transition-colors hover:text-navy">{PHONE_DISPLAY}</a>],
               ["Covering", "Surrey & borders"],
-              ["Services", "Voice · Data · IT"],
-            ].map(([k, v], i) => (
-              <div key={String(k)} className={`py-1 ${i === 2 ? "hidden sm:block" : ""} ${i > 0 ? "sm:border-l sm:border-zinc-200/70 sm:pl-5" : ""} ${i === 1 ? "border-l border-zinc-200/70 pl-5" : ""}`}>
-                <dt className="eyebrow text-zinc-400">{k}</dt>
-                <dd className="mt-1.5 font-mono text-[13px] font-medium text-ink">{v}</dd>
+              ["One partner for", "Voice, data & IT"],
+            ].map(([k, v]) => (
+              <div key={String(k)} className="flex items-baseline justify-between gap-4 border-b border-zinc-200/70 py-3 last:border-0">
+                <dt className="text-[13px] text-zinc-500">{k}</dt>
+                <dd className="text-[14.5px] font-semibold text-ink">{v}</dd>
               </div>
             ))}
           </motion.dl>
-        </div>
 
-        <div className="relative mx-auto w-full max-w-[480px] lg:col-span-5">
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease }}
-            className="relative aspect-square"
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 1, delay: 0.35, ease }}
+            className="mx-auto w-full max-w-[360px] lg:hidden"
           >
-            {/* glow + pulse rings */}
-            <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.7)_45%,rgba(255,255,255,0)_70%)]" />
-            <div className="pulse-ring absolute inset-[14%] rounded-full border border-sky-400/40" />
-            <div className="pulse-ring absolute inset-[14%] rounded-full border border-sky-400/30 [animation-delay:-2.4s]" />
-            <div className="absolute inset-[18%] rounded-full border border-navy/10" />
-
-            <div className="float-y absolute inset-[16%] flex items-center justify-center">
-              <Image
-                src="/Aavd-Logo-Large.png"
-                alt="Advance Voice & Data cloud emblem"
-                width={1068}
-                height={848}
-                priority
-                className="h-auto w-full drop-shadow-[0_18px_30px_rgba(15,41,66,0.18)]"
-              />
-            </div>
-
-            {CHIPS.map((c) => (
-              <motion.div
-                key={c.k}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: c.d, ease }}
-                className={`absolute hidden sm:block ${c.pos}`}
-              >
-                <div className="flex items-center gap-2.5 rounded-lg border border-white/80 bg-white/75 px-3 py-2 shadow-[0_10px_30px_-12px_rgba(15,41,66,0.35)] backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400">{c.k}</span>
-                  <span className="text-[12.5px] font-semibold text-ink">{c.v}</span>
-                </div>
-              </motion.div>
-            ))}
+            <Emblem />
           </motion.div>
         </div>
       </div>

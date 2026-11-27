@@ -37,7 +37,7 @@ export default function Contact() {
           >
             <span>
               <span className="eyebrow block text-white/40">Call the team</span>
-              <span className="mt-1 block font-mono text-[26px] font-medium tracking-tight">{PHONE_DISPLAY}</span>
+              <span className="mt-1 block tabular-nums text-[26px] font-medium tracking-tight">{PHONE_DISPLAY}</span>
             </span>
             <ArrowUpRight size={20} className="text-white/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-400" />
           </a>

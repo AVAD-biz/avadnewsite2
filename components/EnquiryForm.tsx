@@ -14,7 +14,7 @@ function Label({ htmlFor, children, optional }: { htmlFor: string; children: Rea
   return (
     <label htmlFor={htmlFor} className="mb-2 flex items-center justify-between text-[13px] font-semibold text-ink">
       {children}
-      {optional && <span className="font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] text-zinc-400">Optional</span>}
+      {optional && <span className="text-[12px] font-normal text-zinc-400">Optional</span>}
     </label>
   );
 }
@@ -64,7 +64,7 @@ export default function EnquiryForm({ defaultTopic = "New quotation" }: { defaul
           <p className="mt-5 text-[22px] font-bold tracking-[-0.02em] text-ink">Thanks—your enquiry is with us.</p>
           <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-zinc-600">
             A member of the team will be in touch shortly. If it&rsquo;s urgent, call us on{" "}
-            <a href={PHONE_HREF} className="font-mono font-medium text-ink underline decoration-zinc-300 underline-offset-4 hover:decoration-sky-500">
+            <a href={PHONE_HREF} className="tabular-nums font-medium text-ink underline decoration-zinc-300 underline-offset-4 hover:decoration-sky-500">
               {PHONE_DISPLAY}
             </a>
             .

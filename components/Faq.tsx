@@ -105,7 +105,7 @@ export default function Faq() {
                 className="group mt-8 inline-flex items-baseline gap-3 border-b border-zinc-300 pb-1 transition-colors hover:border-sky-500"
               >
                 <span className="eyebrow text-zinc-400">Call</span>
-                <span className="font-mono text-[18px] font-medium tracking-tight text-ink">{PHONE_DISPLAY}</span>
+                <span className="tabular-nums text-[18px] font-medium tracking-tight text-ink">{PHONE_DISPLAY}</span>
               </a>
             </Reveal>
           </div>

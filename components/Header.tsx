@@ -172,7 +172,7 @@ export default function Header() {
         <div className="hidden items-center gap-5 lg:flex">
           <a
             href={PHONE_HREF}
-            className="group flex items-center gap-2 font-mono text-[13px] font-medium tracking-tight text-ink transition-colors hover:text-navy"
+            className="group flex items-center gap-2 tabular-nums text-[13px] font-medium tracking-tight text-ink transition-colors hover:text-navy"
           >
             <Phone size={14} className="text-zinc-400 transition-colors group-hover:text-sky-500" />
             {PHONE_DISPLAY}
@@ -240,7 +240,7 @@ export default function Header() {
                 </button>
               ))}
               <div className="mt-auto flex flex-col gap-3 pt-10">
-                <a href={PHONE_HREF} className="btn-ghost w-full font-mono">
+                <a href={PHONE_HREF} className="btn-ghost w-full tabular-nums">
                   <Phone size={15} /> {PHONE_DISPLAY}
                 </a>
                 <button

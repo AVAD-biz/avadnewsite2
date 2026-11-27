@@ -147,10 +147,10 @@ export default function Capabilities() {
                       transition={{ type: "spring", stiffness: 420, damping: 38 }}
                     />
                   )}
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-white/35">0{i + 1}</span>
+                  <span className="w-6 text-[13px] font-semibold tabular-nums text-white/30">0{i + 1}</span>
                   <span className="flex-1">
                     <span className="block text-[18px] font-semibold tracking-[-0.015em]">{x.title}</span>
-                    <span className="mt-1 block font-mono text-[11.5px] uppercase tracking-[0.1em] text-white/40">{x.short}</span>
+                    <span className="mt-1 block text-[13.5px] text-white/40">{x.short}</span>
                   </span>
                   <Icon
                     size={18}
@@ -201,7 +201,7 @@ export default function Capabilities() {
                     {p.stack.map((s) => (
                       <span
                         key={s}
-                        className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11.5px] tracking-tight text-white/70"
+                        className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1 text-[13px] text-white/70"
                       >
                         {s}
                       </span>
@@ -209,7 +209,7 @@ export default function Capabilities() {
                   </div>
 
                   <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-                    <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/40">{p.note}</p>
+                    <p className="text-[14px] text-white/50">{p.note}</p>
                     <button
                       type="button"
                       onClick={() => quote.open(p.topic)}

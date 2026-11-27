@@ -53,14 +53,14 @@ export default function Footer() {
         ))}
         <div className="md:col-span-3">
           <p className="eyebrow text-white/35">Talk to us</p>
-          <a href={PHONE_HREF} className="mt-5 block font-mono text-[20px] font-medium tracking-tight transition-colors hover:text-sky-400">
+          <a href={PHONE_HREF} className="mt-5 block tabular-nums text-[20px] font-medium tracking-tight transition-colors hover:text-sky-400">
             {PHONE_DISPLAY}
           </a>
           <p className="mt-2 text-[14px] text-white/50">Haslemere, Surrey</p>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col justify-between gap-3 py-6 font-mono text-[11.5px] tracking-tight text-white/35 sm:flex-row">
+        <div className="container-x flex flex-col justify-between gap-3 py-6 tabular-nums text-[11.5px] tracking-tight text-white/35 sm:flex-row">
           <p>© {new Date().getFullYear()} Advance Voice &amp; Data. All rights reserved.</p>
           <p>avad.biz</p>
         </div>

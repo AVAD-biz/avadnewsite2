@@ -41,7 +41,7 @@ body {
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
   .eyebrow {
-    @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em];
+    @apply text-[12px] font-semibold uppercase tracking-[0.12em];
   }
   .btn {
     @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[6px] px-5 py-3 text-[14px] font-semibold tracking-[-0.005em] transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out active:scale-[0.98];
@@ -115,6 +115,15 @@ body {
   to { transform: translate3d(0, 6px, 0); }
 }
 
+.orbit {
+  will-change: transform;
+  animation: orbit 48s linear infinite;
+}
+@keyframes orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
 .live-dot {
   animation: live-dot 2.4s ease-out infinite;
 }
@@ -129,6 +138,7 @@ body {
   .streak,
   .pulse-ring,
   .float-y,
+  .orbit,
   .live-dot {
     animation: none !important;
   }

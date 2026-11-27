@@ -50,7 +50,7 @@ export default function QuoteDrawer() {
                 </h2>
                 <p className="mt-2 text-[14.5px] text-zinc-600">
                   Prefer to talk?{" "}
-                  <a href={PHONE_HREF} className="font-mono font-medium text-ink underline decoration-zinc-300 underline-offset-4 hover:decoration-sky-500">
+                  <a href={PHONE_HREF} className="tabular-nums font-medium text-ink underline decoration-zinc-300 underline-offset-4 hover:decoration-sky-500">
                     {PHONE_DISPLAY}
                   </a>
                 </p>

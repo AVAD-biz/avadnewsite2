@@ -11,7 +11,6 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: { tightest: "-0.04em" },
       transitionTimingFunction: { out: "cubic-bezier(0.22, 1, 0.36, 1)" },
